@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#041a1c">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Zaton Poker — техасский холдем с друзьями. Ночной покер у воды прямо в Telegram.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Zaton Poker — покер с друзьями</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- Официальный скрипт Telegram Mini Apps. Грузится асинхронно, чтобы не блокировать
+       запуск игры, если telegram.org недоступен (например, локально без интернета). -->
+  <script src="https://telegram.org/js/telegram-web-app.js" async></script>
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="bg-layer" aria-hidden="true">
+      <div class="bg-glow bg-glow-a"></div>
+      <div class="bg-glow bg-glow-b"></div>
+      <div class="bg-glow bg-glow-c"></div>
+      <div class="bg-water"></div>
+    </div>
+
+    <!-- ═══════════════════════════ ГЛАВНАЯ ═══════════════════════════ -->
+    <section id="screen-home" class="screen screen-home" aria-label="Главная">
+      <header class="home-top">
+        <div class="brand-mini">
+          <span class="brand-mini-mark">Z</span>
+          <span class="brand-mini-text">Zaton <i>Poker</i></span>
+        </div>
+        <button class="icon-btn" data-act="sound" data-sound-btn aria-label="Звук">
+          <span data-ico="sound" data-size="20"></span>
+        </button>
+      </header>
+
+      <div class="home-scroll">
+        <div class="hero-art" aria-hidden="true">
+          <span class="float-suit fs-a">♠</span>
+          <span class="float-suit fs-b">♦</span>
+          <span class="float-suit fs-c">♣</span>
+          <span class="float-suit fs-d">♥</span>
+          <div class="art-halo"></div>
+          <div class="art-oval">
+            <div class="art-felt">
+              <div class="art-ring"></div>
+              <div class="art-z" data-zmark="66"></div>
+              <div class="art-name">Zaton</div>
+              <div class="art-sub">Poker</div>
+            </div>
+          </div>
+          <div class="art-chips">
+            <span class="chip-ico chip-gold"></span>
+            <span class="chip-ico chip-mint"></span>
+            <span class="chip-ico chip-deep"></span>
+          </div>
+        </div>
+
+        <div class="hero-copy">
+          <h1 class="hero-title">Zaton</h1>
+          <div class="hero-sub">Poker</div>
+          <p class="hero-tag">Ночной покер у воды. Техасский холдем для своих — за одним столом с друзьями или с ботами.</p>
+        </div>
+
+        <div id="resume-slot"></div>
+
+        <button class="profile-card" id="profile-card" data-act="profile" aria-label="Изменить профиль"></button>
+
+        <div class="home-actions">
+          <button class="btn btn-primary btn-mode" data-act="create" id="btn-create">
+            <span class="mode-ico"><span data-ico="users" data-size="22"></span></span>
+            <span class="mode-text">
+              <b>Создать стол</b>
+              <small>Онлайн-комната для друзей</small>
+            </span>
+            <span class="mode-arrow"><span data-ico="arrowRight" data-size="20"></span></span>
+          </button>
+
+          <div class="home-row">
+            <button class="btn btn-ghost btn-mode btn-mode-sm" data-act="join">
+              <span class="mode-ico"><span data-ico="lock" data-size="19"></span></span>
+              <span class="mode-text">
+                <b>Войти по коду</b>
+                <small>По коду друга</small>
+              </span>
+            </button>
+            <button class="btn btn-ghost btn-mode btn-mode-sm" data-act="offline">
+              <span class="mode-ico"><span data-ico="bot" data-size="19"></span></span>
+              <span class="mode-text">
+                <b>С ботами</b>
+                <small>Офлайн · боты</small>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="home-foot">
+          <span><span data-ico="spade" data-size="11"></span> 6-max</span>
+          <i></i>
+          <span>блайнды 10 / 20</span>
+          <i></i>
+          <span>стек 2 000</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════ ЛОББИ ═══════════════════════════ -->
+    <section id="screen-lobby" class="screen screen-lobby" aria-label="Лобби стола">
+      <header class="sub-top">
+        <button class="icon-btn" data-act="leave-lobby" aria-label="Выйти из лобби">
+          <span data-ico="arrowLeft" data-size="20"></span>
+        </button>
+        <div class="sub-title">Лобби стола</div>
+        <button class="icon-btn" data-act="sound" data-sound-btn aria-label="Звук">
+          <span data-ico="sound" data-size="20"></span>
+        </button>
+      </header>
+      <div class="lobby-scroll" id="lobby-scroll"></div>
+    </section>
+
+    <!-- ═══════════════════════════ ИГРА ═══════════════════════════ -->
+    <section id="screen-game" class="screen screen-game" aria-label="Игровой стол">
+      <header class="game-top">
+        <button class="icon-btn" data-act="menu" aria-label="Меню">
+          <span data-ico="menu" data-size="21"></span>
+        </button>
+        <button class="table-pill" id="table-pill" data-act="invite" aria-label="Информация о столе"></button>
+        <div class="top-right">
+          <button class="icon-btn" data-act="reactions" id="reaction-toggle" aria-label="Реакции">
+            <span data-ico="smile" data-size="20"></span>
+          </button>
+          <button class="icon-btn" data-act="sound" data-sound-btn aria-label="Звук">
+            <span data-ico="sound" data-size="20"></span>
+          </button>
+        </div>
+      </header>
+
+      <div class="table-stage" id="table-stage">
+        <div class="table-glow" aria-hidden="true"></div>
+        <div class="poker-table" aria-hidden="true">
+          <div class="table-felt">
+            <div class="felt-pattern"></div>
+            <div class="table-center">
+              <div class="pot-pill" id="pot-pill"></div>
+              <div class="center-brand">
+                <div class="cb-z" data-zmark="38"></div>
+                <div class="cb-name">Zaton</div>
+                <div class="cb-sub">Poker</div>
+              </div>
+              <div class="board" id="board"></div>
+              <div class="center-banner" id="center-banner"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="seats-layer" id="seats-layer">
+          <div class="seat seat-1" data-slot="1"></div>
+          <div class="seat seat-2" data-slot="2"></div>
+          <div class="seat seat-3" data-slot="3"></div>
+          <div class="seat seat-4" data-slot="4"></div>
+          <div class="seat seat-5" data-slot="5"></div>
+        </div>
+        <div class="bets-layer" id="bets-layer"></div>
+        <div class="seat seat-hero" id="seat-hero" data-slot="0"></div>
+
+        <div class="conn-banner" id="conn-banner" hidden>
+          <span class="spinner"></span>
+          <span id="conn-text">Переподключаемся…</span>
+        </div>
+      </div>
+
+      <footer class="dock" id="dock"></footer>
+
+      <div class="reaction-bar" id="reaction-bar" hidden></div>
+      <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+    </section>
+
+    <!-- Всплывающие уведомления и шторки -->
+    <div class="toast-wrap" id="toasts" aria-live="polite"></div>
+    <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden></div>
+  </div>
+
+  <div class="boot" id="boot" hidden>
+    <div class="boot-inner">
+      <div class="boot-z" data-zmark="54"></div>
+      <div class="boot-text" id="boot-text">Зажигаем огни клуба…</div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

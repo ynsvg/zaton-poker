@@ -1,0 +1,6 @@
+/* Zaton Poker — точка входа для стилей */
+@import url('base.css');
+@import url('home.css');
+@import url('lobby.css');
+@import url('game.css');
+@import url('overlays.css');

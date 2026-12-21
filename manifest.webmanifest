@@ -1,0 +1,27 @@
+{
+  "name": "Zaton Poker — покер с друзьями",
+  "short_name": "Zaton Poker",
+  "description": "Техасский холдем с друзьями: ночной покер у воды прямо в Telegram.",
+  "lang": "ru",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#021012",
+  "theme_color": "#041a1c",
+  "icons": [
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
